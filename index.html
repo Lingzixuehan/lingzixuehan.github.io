@@ -1,13 +1,545 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Borui Jia</title>
-  </head>
-  <body>
-    <h1>Borui Jia</h1>
-    <p>Undergraduate Student</p>
-    <p>Affiliation: Tongji University</p>
-    <p>Email: 2353721@tongji.edu.cn</p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borui Jia | Tongji University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:      #1a1a2e;
+      --mid:      #4a4a6a;
+      --muted:    #8888aa;
+      --rule:     #dddde8;
+      --bg:       #f7f7fb;
+      --surface:  #ffffff;
+      --accent:   #3b5bdb;
+      --accent-l: #e8ecfd;
+      --tag-bg:   #eef0fb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ── Layout ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247,247,251,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    nav .inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 52px;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    nav .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 17px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── Hero ── */
+    #hero {
+      padding: 72px 0 56px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(36px, 6vw, 52px);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--mid);
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--mid);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mid);
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      background: var(--surface);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .avatar-wrapper {
+      width: 140px;
+      flex-shrink: 0;
+    }
+    .avatar-placeholder {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--accent-l);
+      border: 3px solid var(--surface);
+      box-shadow: 0 4px 20px rgba(59,91,219,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 44px;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    /* ── Section shared ── */
+    section { padding: 48px 0; border-top: 1px solid var(--rule); }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── Publication card ── */
+    .pub-card {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pub-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .pub-venue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .pub-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 5px;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .pub-year {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .pub-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+    .pub-authors {
+      font-size: 13px;
+      color: var(--mid);
+      margin-bottom: 6px;
+    }
+    .pub-authors strong { color: var(--ink); font-weight: 600; }
+
+    .pub-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .pub-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pub-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 3px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      transition: background 0.12s, color 0.12s;
+    }
+    .pub-link:hover { background: var(--accent); color: #fff; }
+
+    /* ── Project cards ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 600px) { .project-grid { grid-template-columns: 1fr; } }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 22px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .proj-card:hover {
+      box-shadow: 0 4px 20px rgba(59,91,219,0.08);
+      border-color: #c5caf4;
+    }
+
+    .proj-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .proj-desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--tag-bg);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Education ── */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .edu-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .edu-period {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .edu-detail {
+      font-size: 13px;
+      color: var(--mid);
+      margin-top: 3px;
+    }
+    .edu-gpa {
+      display: inline-block;
+      background: var(--accent-l);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Responsive nav ── */
+    @media (max-width: 480px) {
+      nav ul { gap: 16px; }
+      #hero { grid-template-columns: 1fr; }
+      .avatar-wrapper { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="inner">
+    <a class="brand" href="https://lingzixuehan.github.io">Borui Jia</a>
+    <ul>
+      <li><a href="#publications">Papers</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="page">
+  <section id="hero" style="border-top:none; padding-top:72px;">
+    <div>
+      <h1 class="hero-name">Borui Jia<br><em>贾博睿</em></h1>
+      <p class="hero-subtitle">
+        Third-year B.Eng. Student &nbsp;·&nbsp; Tongji University, Department of Computer Science
+      </p>
+      <p class="hero-bio">
+        I work on graph neural networks and deep learning for medical image analysis and brain disease detection,
+        advised by Prof. Yufei Chen (陈宇飞). My current interests sit at the intersection of
+        <strong>fMRI-based brain network modeling</strong>, <strong>graph-structured learning</strong>,
+        and <strong>medical image classification</strong>.
+        I am attending <strong>ICML 2026</strong> in Seoul (Jul 5–11) to present our accepted paper.
+      </p>
+      <div class="contact-row">
+        <a class="contact-link" href="mailto:2353721@tongji.edu.cn">
+          ✉ 2353721@tongji.edu.cn
+        </a>
+        <a class="contact-link" href="https://github.com/Lingzixuehan" target="_blank">
+          ⌥ GitHub
+        </a>
+        <a class="contact-link" href="#publications">
+          📄 Publications
+        </a>
+      </div>
+    </div>
+    <div class="avatar-wrapper">
+      <div class="avatar-placeholder">BJ</div>
+    </div>
+  </section>
+
+  <!-- Publications -->
+  <section id="publications">
+    <p class="section-label">Publications</p>
+
+    <div class="pub-card">
+      <div class="pub-venue">
+        <span class="pub-badge">ICML<br>2026</span>
+        <span class="pub-year">2026</span>
+      </div>
+      <div>
+        <p class="pub-title">
+          ADHD Disease Detection Based on Short- and Long-Term Brain Function Encoding
+          and Memory Graph Network
+        </p>
+        <p class="pub-authors">
+          Dongxun Jiang (蒋东珣), <strong>Borui Jia</strong>, et al.
+        </p>
+        <p class="pub-desc">
+          We propose SLT-BFGN, a dual-channel graph network that jointly encodes short-term
+          dynamic brain connectivity (sliding-window partial correlation graphs) and long-term
+          static functional connectivity. A memory-augmented graph module captures cross-window
+          temporal dependencies, achieving state-of-the-art ADHD detection on ADHD-200.
+        </p>
+        <div class="pub-links">
+          <a class="pub-link" href="#">Paper</a>
+          <a class="pub-link" href="#">Poster</a>
+          <a class="pub-link" href="#">Code</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section id="internship">
+    <p class="section-label">Research Internship</p>
+    <div style="margin-bottom:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:15px; font-weight:600; color:var(--ink);">CAS Institute for Brain and Cognitive Sciences &nbsp;·&nbsp; 脑智卓越中心</span>
+        <span style="font-size:13px; color:var(--muted);">Apr 2026 – Present</span>
+      </div>
+      <p style="font-size:13px; color:var(--mid); margin-top:3px;">Research Intern &nbsp;·&nbsp; Shanghai</p>
+    </div>
+    <div class="project-grid" style="margin-top:16px;">
+
+      <div class="proj-card">
+        <p class="proj-title">Zebrafish Whole-Brain Image Registration</p>
+        <p class="proj-desc">
+          Compared VoxelMorph (deep learning) vs. ANTs SyN (traditional) for registering
+          77 zebrafish whole-brain volumes (May 2026). VoxelMorph at 2× downsampling with
+          trilinear flow upsampling achieves mean NCC 0.656, outperforming ANTs SyN.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">VoxelMorph</span>
+          <span class="tag">ANTs SyN</span>
+          <span class="tag">3D Registration</span>
+          <span class="tag">Neuroscience</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-title">Mouse Digital Brain Model <span style="font-size:11px; color:var(--muted); font-weight:400;">(Ongoing)</span></p>
+        <p class="proj-desc">
+          Building a multimodal predictive model for a mouse digital brain with wet-lab
+          validation. Guaranteed ≥ 2nd authorship on resulting publication.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">Multimodal</span>
+          <span class="tag">Neuroscience</span>
+          <span class="tag">In Progress</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="project-grid">
+
+      <div class="proj-card">
+        <p class="proj-title">Spinal Vertebra Fracture Classification</p>
+        <p class="proj-desc">
+          Three-class (H/N/O) CT-based vertebra fracture detector, in collaboration with
+          Shanghai Tenth People's Hospital. Built a full DICOM→NIfTI slice extraction→ROI
+          cropping pipeline. DenseNet169 backbone with case-level stratified cross-validation;
+          Grad-CAM analysis of hard examples to diagnose activation drift outside vertebra masks.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">Medical Imaging</span>
+          <span class="tag">DenseNet169</span>
+          <span class="tag">Grad-CAM</span>
+          <span class="tag">CT</span>
+          <span class="tag">PyTorch</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-title">Zebrafish Whole-Brain Image Registration</p>
+        <p class="proj-desc">
+          Compared VoxelMorph (deep learning) vs. ANTs SyN (traditional) for registering
+          77 zebrafish whole-brain volumes. VoxelMorph at 2× downsampling with trilinear
+          flow upsampling outperforms ANTs SyN (mean NCC 0.656), a publishable finding
+          for the zebrafish neuroscience field.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">VoxelMorph</span>
+          <span class="tag">ANTs SyN</span>
+          <span class="tag">3D Registration</span>
+          <span class="tag">Neuroscience</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <p class="proj-title">fMRI Brain Disease Detection Survey</p>
+        <p class="proj-desc">
+          Comprehensive review of graph-network paradigms for fMRI-based brain disease detection,
+          covering GNN, Hypergraph NN, Graph Transformer, and VLM approaches. Targeting
+          Science China Information Sciences.
+        </p>
+        <div class="proj-tags">
+          <span class="tag">Survey</span>
+          <span class="tag">GNN</span>
+          <span class="tag">fMRI</span>
+          <span class="tag">Brain Networks</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Education & Awards -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div>
+      <div class="edu-row">
+        <span class="edu-name">Tongji University &nbsp;·&nbsp; 同济大学</span>
+        <span class="edu-period">Sep 2023 – Jun 2027</span>
+      </div>
+      <p class="edu-detail">B.Eng. in Computer Science and Technology</p>
+      <p class="edu-detail">Advisor: Prof. Yufei Chen (陈宇飞) &nbsp;·&nbsp; Guaranteed postgraduate admission (保研)</p>
+      <span class="edu-gpa">GPA 4.1 / 5.0</span>
+    </div>
+    <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--rule);">
+      <p class="section-label" style="margin-bottom:14px;">Honors &amp; Awards</p>
+      <ul style="list-style:none; display:flex; flex-direction:column; gap:8px;">
+        <li style="font-size:13px; color:var(--mid);"><strong style="color:var(--ink);">ICML 2026</strong> &nbsp;— Paper accepted, Second Author</li>
+        <li style="font-size:13px; color:var(--mid);"><strong style="color:var(--ink);">MCM 2026 Outstanding Winner (O Prize) &amp; INFORMS Award</strong> &nbsp;— Team Leader</li>
+        <li style="font-size:13px; color:var(--mid);">Tongji University Academic Scholarship (Third Prize)</li>
+      </ul>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<footer>
+  <p>Borui Jia &nbsp;·&nbsp; Tongji University &nbsp;·&nbsp; Last updated June 2026</p>
+</footer>
+
+</body>
 </html>
